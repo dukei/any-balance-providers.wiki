@@ -4,7 +4,7 @@
 
 # Структура манифеста #
 
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <provider>
   <id major_version="string" version="integer">provider-text-id</id>
