@@ -18,7 +18,7 @@ AnyBalance.getLevel() //since level 1
 ```
 AnyBalance.getLastError() //since level 1
 ```
-Возвращает строку - описание последней произошедшей ошибки. Имеет смысл использовать, когда исключения отключены функцией [setExceptions(false)](AnyBalanceAPI#setExceptions).
+Возвращает строку - описание последней произошедшей ошибки. Имеет смысл использовать, когда исключения отключены функцией [setExceptions(false)](AnyBalanceAPI#setexceptions).
 
 ## trace ##
 ```
@@ -34,9 +34,9 @@ AnyBalance.trace(/*string*/ msg, /*string or null*/ caller) //since level 1
 AnyBalance.setExceptions(/*bool*/ use) //since level 1
 ```
 
-Переключает режим исключений (`use = true` - включить, `use = false` - выключить). По умолчанию исключения включены, то есть в случае возникновения ошибки в недрах AnyBalance API, будет выброшена ошибка [AnyBalance.Error](AnyBalanceAPI#Error)). Это удобно, потому что в этом случае, если исключение провайдером не перехвачено, то он автоматически завершится и вернет описание ошибки AnyBalance.
+Переключает режим исключений (`use = true` - включить, `use = false` - выключить). По умолчанию исключения включены, то есть в случае возникновения ошибки в недрах AnyBalance API, будет выброшена ошибка [AnyBalance.Error](AnyBalanceAPI#error)). Это удобно, потому что в этом случае, если исключение провайдером не перехвачено, то он автоматически завершится и вернет описание ошибки AnyBalance.
 
-Если исключения отключить, то функции в случае ошибки будут возвращать ошибочное значение (обычно `null` или `false` в зависимости от функции), а описание ошибки можно получить, вызвав [getLastError()](AnyBalanceAPI#getLastError).
+Если исключения отключить, то функции в случае ошибки будут возвращать ошибочное значение (обычно `null` или `false` в зависимости от функции), а описание ошибки можно получить, вызвав [getLastError()](AnyBalanceAPI#getlasterror).
 
 ## requestGet ##
 ```
@@ -69,7 +69,7 @@ AnyBalance.requestGet(/*string*/ url, /*object or null*/headers, /*object or nul
   var xml = AnyBalance.requestGet('http://dgame.ru/api.php');
 ```
 
-В случае возникновения ошибки возвращает `null` или бросает исключение [AnyBalance.Error](AnyBalanceAPI#Error), в зависимости от режима исключений, установленного [setExceptions()](AnyBalanceAPI#setExceptions).
+В случае возникновения ошибки возвращает `null` или бросает исключение [AnyBalance.Error](AnyBalanceAPI#error), в зависимости от режима исключений, установленного [setExceptions()](AnyBalanceAPI#setexceptions).
 
 ## requestPost ##
 ```
@@ -96,19 +96,19 @@ AnyBalance.requestPost(/*string*/ url, /*string, object or null*/ data, /*object
   });
 ```
 
-В случае возникновения ошибки возвращает `null` или бросает исключение [AnyBalance.Error](AnyBalanceAPI#Error), в зависимости от режима исключений, установленного [setExceptions()](AnyBalanceAPI#setExceptions).
+В случае возникновения ошибки возвращает `null` или бросает исключение [AnyBalance.Error](AnyBalanceAPI#error), в зависимости от режима исключений, установленного [setExceptions()](AnyBalanceAPI#setexceptions).
 
 **Примечания**
-  * Параметр `headers` добавлен в API v.3. Работает аналогично [requestGet()](AnyBalanceAPI#requestGet)
-  * Начиная с API v.3 `requestPost` учитывает кодировку по умолчанию, установленную функцией [AnyBalance.setDefaultCharset AnyBalanceAPI#setDefaultCharset]
-  * Параметр `options` добавлен в API v.7. Работает аналогично [requestGet()](AnyBalanceAPI#requestGet)
+  * Параметр `headers` добавлен в API v.3. Работает аналогично [requestGet()](AnyBalanceAPI#requestget)
+  * Начиная с API v.3 `requestPost` учитывает кодировку по умолчанию, установленную функцией [AnyBalance.setDefaultCharset AnyBalanceAPI#setdefaultcharset]
+  * Параметр `options` добавлен в API v.7. Работает аналогично [requestGet()](AnyBalanceAPI#requestget)
 
 ## setAuthentication ##
 ```
 AnyBalance.setAuthentication(/*string*/ name, /*string*/ pass, /*object or null*/ authscope) throws AnyBalance.Error //since level 1
 ```
 
-Устанавливает параметры HTTP авторизации для всех последующих запросов [requestGet()](AnyBalanceAPI#requestGet) и [requestPost()](AnyBalanceAPI#requestPost). `name` и `pass` - имя и пароль для авторизации,
+Устанавливает параметры HTTP авторизации для всех последующих запросов [requestGet()](AnyBalanceAPI#requestget) и [requestPost()](AnyBalanceAPI#requestpost). `name` и `pass` - имя и пароль для авторизации,
 
 `authscope` - необязательный параметр, задающий границы действия авторизации (полностью повторяет [AuthScope](http://developer.android.com/reference/org/apache/http/auth/AuthScope.html) из Android). Значения по умолчанию ниже не накладывают никаких ограничений.
 ```
@@ -125,7 +125,7 @@ AnyBalance.setAuthentication(/*string*/ name, /*string*/ pass, /*object or null*
   AnyBalance.setAuthentication('dukei','strongpass');
 ```
 
-В случае успеха возвращает `true`, в противном случае `false` или бросает исключение [AnyBalance.Error](AnyBalanceAPI#Error), в зависимости от режима исключений, установленного [setExceptions()](AnyBalanceAPI#setExceptions).
+В случае успеха возвращает `true`, в противном случае `false` или бросает исключение [AnyBalance.Error](AnyBalanceAPI#error), в зависимости от режима исключений, установленного [setExceptions()](AnyBalanceAPI#setexceptions).
 
 Замечания:
   * До API версии 2 (AnyBalance 1.1.416) существовала ошибка, которая не позволяла не передавать третий параметр. Чтобы обойти эту ошибку в API v.1 надо в качестве третьего параметра передать пустую строку ''
@@ -135,9 +135,9 @@ AnyBalance.setAuthentication(/*string*/ name, /*string*/ pass, /*object or null*
 AnyBalance.clearAuthentication() throws AnyBalance.Error //since level 1
 ```
 
-Сбрасывает все ранее установленные параметры HTTP авторизации, установленные [setAuthentication()](AnyBalanceAPI#setAuthentication).
+Сбрасывает все ранее установленные параметры HTTP авторизации, установленные [setAuthentication()](AnyBalanceAPI#setauthentication).
 
-В случае успеха возвращает `true`, в противном случае `false` или бросает исключение [AnyBalance.Error](AnyBalanceAPI#Error), в зависимости от режима исключений, установленного [setExceptions()](AnyBalanceAPI#setExceptions).
+В случае успеха возвращает `true`, в противном случае `false` или бросает исключение [AnyBalance.Error](AnyBalanceAPI#error), в зависимости от режима исключений, установленного [setExceptions()](AnyBalanceAPI#setexceptions).
 
 ## setResult ##
 ```
@@ -165,19 +165,19 @@ AnyBalance.setResult(/*object*/ result) throws AnyBalance.Error //since level 1
 
 ### Особенности ###
   * Эта функция может быть вызвана только **один** раз, потому что после получения результата AnyBalance считает, что работа провайдера завершена, и может прекратить его выполнение в любой момент.
-  * Будьте внимательны! В целях экономии ресурсов мобильного устройства не следует получать и возвращать значения счетчиков, которые не выбраны пользователем для показа. Проверить, выбран ли пользователем счетчик, можно функцией [isAvailable](AnyBalanceAPI#isAvailable).
+  * Будьте внимательны! В целях экономии ресурсов мобильного устройства не следует получать и возвращать значения счетчиков, которые не выбраны пользователем для показа. Проверить, выбран ли пользователем счетчик, можно функцией [isAvailable](AnyBalanceAPI#isavailable).
   * В случае успеха можно установить специальное текстовое свойство `__tariff`. Значение этого свойства будет отображаться в списке аккаунтов. Для провайдеров баланса телефона оно может использоваться для отображения названия текущего тарифного плана.
   * Начиная с API v.3 (AnyBalance 1.2.436) в случае возврата null в качестве значения счетчика, значение этого счетчика будет скопировано из предыдущего результата. Это следует использовать для счетчиков, которые обязательно должны быть, но не могут быть получены по каким-то причинам (например, сбой определенной страницы сайта), чтобы их значение не сбрасывалось у пользователей в 0.
 
 ### Возвращаемое значение ###
-В случае успеха возвращает `true`, в противном случае `false` или бросает исключение [AnyBalance.Error](AnyBalanceAPI#Error), в зависимости от режима исключений, установленного [setExceptions()](AnyBalanceAPI#setExceptions). После возврата этой функции не рекомендуется делать ничего важного, потому что в любой момент код провайдера может быть выгружен.
+В случае успеха возвращает `true`, в противном случае `false` или бросает исключение [AnyBalance.Error](AnyBalanceAPI#error), в зависимости от режима исключений, установленного [setExceptions()](AnyBalanceAPI#setexceptions). После возврата этой функции не рекомендуется делать ничего важного, потому что в любой момент код провайдера может быть выгружен.
 
 ## isSetResultCalled ##
 ```
 AnyBalance.isSetResultCalled() //since level 1
 ```
 
-Возвращает `true`, если [setResult()](AnyBalanceAPI#setResult) уже была вызвана. AnyBalance не гарантирует продолжение выполнения JavaScript провайдера после вызова им [setResult()](AnyBalanceAPI#setResult).
+Возвращает `true`, если [setResult()](AnyBalanceAPI#setresult) уже была вызвана. AnyBalance не гарантирует продолжение выполнения JavaScript провайдера после вызова им [setResult()](AnyBalanceAPI#setresult).
 
 ## isAvailable ##
 ```
@@ -239,7 +239,7 @@ AnyBalance.setDefaultCharset(/*string*/ charset) //since level 1
 AnyBalance.Error(/*string*/ message, /*bool*/ allowRetry) //since level 1
 ```
 
-Конструктор исключения. `message` - описание ошибки, `allowRetry` - флаг, предписывающий AnyBalance повторно вызвать обновление для этого аккаунта. Подробнее об `allowRetry` см. [setResult()](AnyBalanceAPI#setResult).
+Конструктор исключения. `message` - описание ошибки, `allowRetry` - флаг, предписывающий AnyBalance повторно вызвать обновление для этого аккаунта. Подробнее об `allowRetry` см. [setResult()](AnyBalanceAPI#setresult).
 
 Непойманное вами исключение ведет к завершению провайдера с ошибкой. Поэтому удобно использовать исключения, например, так:
 
@@ -328,35 +328,35 @@ var params = {
 };
 ```
 
-Рекомендуется вместо этой функции пользоваться набором частных функций, получающих отдельные элементы этой структуры, а именно: [getLastUrl()](AnyBalanceAPI#getLastUrl), [getLastStatusString()](AnyBalanceAPI#getLastStatusString), [getLastStatusCode()](AnyBalanceAPI#getLastStatusCode), [getLastResponseHeaders()](AnyBalanceAPI#getLastResponseHeaders) и [getLastResponseHeader()](AnyBalanceAPI#getLastResponseHeader)
+Рекомендуется вместо этой функции пользоваться набором частных функций, получающих отдельные элементы этой структуры, а именно: [getLastUrl()](AnyBalanceAPI#getlasturl), [getLastStatusString()](AnyBalanceAPI#getlaststatusstring), [getLastStatusCode()](AnyBalanceAPI#getlaststatuscode), [getLastResponseHeaders()](AnyBalanceAPI#getlastresponseheaders) и [getLastResponseHeader()](AnyBalanceAPI#getlastresponseheader)
 
 ### getLastUrl ###
 ```
 AnyBalance.getLastUrl() //since level 5
 ```
 
-Получает финальный url, который был получен или на который был переадресован последний вызов [requestGet()](AnyBalanceAPI#requestGet) или [requestPost()](AnyBalanceAPI#requestPost).
+Получает финальный url, который был получен или на который был переадресован последний вызов [requestGet()](AnyBalanceAPI#requestget) или [requestPost()](AnyBalanceAPI#requestpost).
 
 ### getLastStatusString ###
 ```
 AnyBalance.getLastStatusString() //since level 5
 ```
 
-Получает строку HTTP статуса, которая была получена с последним вызовом [requestGet()](AnyBalanceAPI#requestGet) или [requestPost()](AnyBalanceAPI#requestPost).
+Получает строку HTTP статуса, которая была получена с последним вызовом [requestGet()](AnyBalanceAPI#requestget) или [requestPost()](AnyBalanceAPI#requestpost).
 
 ### getLastStatusCode ###
 ```
 AnyBalance.getLastStatusCode() //since level 5
 ```
 
-Получает код HTTP ответа на последний запрос [requestGet()](AnyBalanceAPI#requestGet) или [requestPost()](AnyBalanceAPI#requestPost).
+Получает код HTTP ответа на последний запрос [requestGet()](AnyBalanceAPI#requestget) или [requestPost()](AnyBalanceAPI#requestpost).
 
 ### getLastResponseHeaders ###
 ```
 AnyBalance.getLastResponseHeaders() //since level 5
 ```
 
-Получает массив всех HTTP заголовков ответа на последний запрос [requestGet()](AnyBalanceAPI#requestGet) или [requestPost()](AnyBalanceAPI#requestPost). Возвращается массив:
+Получает массив всех HTTP заголовков ответа на последний запрос [requestGet()](AnyBalanceAPI#requestget) или [requestPost()](AnyBalanceAPI#requestpost). Возвращается массив:
 
 ```
     var headers = [ //Набор HTTP заголовков ответа
@@ -370,7 +370,7 @@ AnyBalance.getLastResponseHeaders() //since level 5
 AnyBalance.getLastResponseHeader(/*string*/ name) //since level 5
 ```
 
-Получает строковое значение первого заголовка с заданным именем `name`. Заголовок ищется среди всех заголовков ответа на последний запрос [requestGet()](AnyBalanceAPI#requestGet) или [requestPost()](AnyBalanceAPI#requestPost). Если такого нет, возвращает `null`.
+Получает строковое значение первого заголовка с заданным именем `name`. Заголовок ищется среди всех заголовков ответа на последний запрос [requestGet()](AnyBalanceAPI#requestget) или [requestPost()](AnyBalanceAPI#requestpost). Если такого нет, возвращает `null`.
 
 ## retrieveCode ##
 ```
@@ -402,11 +402,11 @@ var value = AnyBalance.retrieveCode("Пожалуйста, введите циф
 
 AnyBalance API v.9 даёт возможность некоторые данные сохранять между вызовами провайдера.
 
-Для этого вводятся функции [getData](AnyBalanceAPI#getData), [setData](AnyBalanceAPI#setData), [saveData](AnyBalanceAPI#saveData) и вспомогательные [saveCookies](AnyBalanceAPI#saveCookies) и [restoreCookies](AnyBalanceAPI#restoreCookies).
+Для этого вводятся функции [getData](AnyBalanceAPI#getdata), [setData](AnyBalanceAPI#setdata), [saveData](AnyBalanceAPI#savedata) и вспомогательные [saveCookies](AnyBalanceAPI#savecookies) и [restoreCookies](AnyBalanceAPI#restorecookies).
 
-Схема работы с сохранением данных такова. Во время работы провайдера можно вызывать [getData](AnyBalanceAPI#getData) для получения сохраненных данных и [setData](AnyBalanceAPI#setData) для установки сохраненных данных. При этом чтобы физически сохранить все данные, установленные [setData](AnyBalanceAPI#setData), необходимо явно вызывать [saveData](AnyBalanceAPI#saveData). Рекомендуется делать это непосредственно в самом конце перед вызовом [setResult](AnyBalanceAPI#setResult), чтобы сохранять данные только после успешного выполнения провайдера.
+Схема работы с сохранением данных такова. Во время работы провайдера можно вызывать [getData](AnyBalanceAPI#getdata) для получения сохраненных данных и [setData](AnyBalanceAPI#setdata) для установки сохраненных данных. При этом чтобы физически сохранить все данные, установленные [setData](AnyBalanceAPI#setdata), необходимо явно вызывать [saveData](AnyBalanceAPI#savedata). Рекомендуется делать это непосредственно в самом конце перед вызовом [setResult](AnyBalanceAPI#setresult), чтобы сохранять данные только после успешного выполнения провайдера.
 
-Для удобства сохранения и восстановления кук предусмотрены вспомогательные функции [saveCookies](AnyBalanceAPI#saveCookies) и [restoreCookies](AnyBalanceAPI#restoreCookies). Куки, сохраненные [saveCookies](AnyBalanceAPI#saveCookies) также физически сохраняются только после очередного вызова [saveData](AnyBalanceAPI#saveData).
+Для удобства сохранения и восстановления кук предусмотрены вспомогательные функции [saveCookies](AnyBalanceAPI#savecookies) и [restoreCookies](AnyBalanceAPI#restorecookies). Куки, сохраненные [saveCookies](AnyBalanceAPI#savecookies) также физически сохраняются только после очередного вызова [saveData](AnyBalanceAPI#savedata).
 
 Пример:
 ```
@@ -445,7 +445,7 @@ AnyBalance.setData(/*string*/ name, /*mixed*/ value) //since level 9
 
 Запоминает данные, подлежащие сохранению, под именем `name`. Если `value` не передать, то данные с этим именем удаляются.
 
-Данные не сохраняются физически, пока не вызвана функция [saveData](AnyBalanceAPI#saveData), но для [getData](AnyBalanceAPI#getData) доступны сразу же.
+Данные не сохраняются физически, пока не вызвана функция [saveData](AnyBalanceAPI#savedata), но для [getData](AnyBalanceAPI#getdata) доступны сразу же.
 
 Пример использования:
 ```
@@ -460,7 +460,7 @@ AnyBalance.setData('cabinet_type', 8);
 AnyBalance.clearData() //since level 9
 ```
 
-Очищает все данные. Для физического запоминания надо позже вызвать [saveData](AnyBalanceAPI#saveData)
+Очищает все данные. Для физического запоминания надо позже вызвать [saveData](AnyBalanceAPI#savedata)
 
 Пример использования:
 ```
@@ -474,7 +474,7 @@ AnyBalance.clearData();
 AnyBalance.saveData(/*boolean*/ forceSave) //since level 9
 ```
 
-Осуществляет физическое сохранение всех данных, модифицированных ранее функциями [setData](AnyBalanceAPI#setData), [clearData](AnyBalanceAPI#setData), [saveCookies](AnyBalanceAPI#saveCookies) и [restoreCookies](AnyBalanceAPI#restoreCookies).
+Осуществляет физическое сохранение всех данных, модифицированных ранее функциями [setData](AnyBalanceAPI#setdata), [clearData](AnyBalanceAPI#setdata), [saveCookies](AnyBalanceAPI#savecookies) и [restoreCookies](AnyBalanceAPI#restorecookies).
 
 Параметр `forceSave` указывает функции произвести сохранение даже в том случае, если изменения в данных не зарегистрированы.
 
@@ -489,7 +489,7 @@ AnyBalance.saveData();
 AnyBalance.saveCookies() //since level 9
 ```
 
-Сохраняет все куки, которые возвращаются функцией [getCookies](AnyBalanceAPI#getCookies). Физически данные сохраняются только после первого вызова [saveData](AnyBalanceAPI#saveData).
+Сохраняет все куки, которые возвращаются функцией [getCookies](AnyBalanceAPI#getcookies). Физически данные сохраняются только после первого вызова [saveData](AnyBalanceAPI#savedata).
 
 Пример использования:
 ```
@@ -503,7 +503,7 @@ AnyBalance.saveData();
 AnyBalance.restoreCookies() //since level 9
 ```
 
-Восстанавливает все куки, которые ранее были сохранены функцией [saveCookies](AnyBalanceAPI#saveCookies). Сохраненные куки добавляются к уже имеющимся кукам (или заменяют их, если совпадает имя/домен). Получить все куки после восстановления можно с помощью [getCookies](AnyBalanceAPI#getCookies).
+Восстанавливает все куки, которые ранее были сохранены функцией [saveCookies](AnyBalanceAPI#savecookies). Сохраненные куки добавляются к уже имеющимся кукам (или заменяют их, если совпадает имя/домен). Получить все куки после восстановления можно с помощью [getCookies](AnyBalanceAPI#getcookies).
 
 Пример использования:
 ```
@@ -726,7 +726,7 @@ AnyBalance.addCallback(/*string*/ event, /*function*/ func) //since level 7
 ```
 AnyBalance.addCallback('change#country', onChangeCountry);
 AnyBalance.addCallback('change#city', onChangeCity);
-AnyBalance.addCallback('change#amountOut', recomputeComission);
+AnyBalance.addCallback('change#amountout', recomputeComission);
 AnyBalance.addCallback('change#tarif', onChangeTariff);
 AnyBalance.addCallback('change#currency', onChangeCurrency);
 ```
