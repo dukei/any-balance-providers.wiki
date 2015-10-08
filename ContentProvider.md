@@ -3,7 +3,7 @@
 AnyBalance позволяет другим приложениям на Android получить доступ к балансам и статистике по ним, используя [механизм поставщиков контента (Content Provider)](http://developer.android.com/guide/topics/providers/content-providers.html). Кроме того, есть возможность совершать некоторые действия, например, обновить заданный аккаунт.
 
 # Пример #
-Есть [исходный код](https://code.google.com/p/any-balance-providers/source/browse/trunk/extra/AnyBalanceDC) примера использования - [расширение](https://play.google.com/store/apps/details?id=com.dukei.android.extension.anybalance.dashclock) для [DashClock Widget](https://play.google.com/store/apps/details?id=net.nurik.roman.dashclock). Пример умеет получать балансы и иконки из AnyBalance, многие классы из примера могут пригодиться вам для работы с AnyBalance в вашем приложении. Прошу не стесняться и исследовать [исходный код](https://github.com/dukei/any-balance-providers/tree/master/extra/AnyBalanceDC).
+Есть [исходный код](https://github.com/dukei/any-balance-providers/tree/master/extra/AnyBalanceDC) примера использования - [расширение](https://play.google.com/store/apps/details?id=com.dukei.android.extension.anybalance.dashclock) для [DashClock Widget](https://play.google.com/store/apps/details?id=net.nurik.roman.dashclock). Пример умеет получать балансы и иконки из AnyBalance, многие классы из примера могут пригодиться вам для работы с AnyBalance в вашем приложении. Прошу не стесняться и исследовать [исходный код](https://github.com/dukei/any-balance-providers/tree/master/extra/AnyBalanceDC).
 
 Удобно также использовать следующую [программу](https://bintray.com/dukei/devtools/ContentProviderHelper) для того, чтобы визуально получить представление, какие данные и в каком виде возвращает Content Provider.
 
