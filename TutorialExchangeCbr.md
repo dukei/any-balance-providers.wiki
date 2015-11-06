@@ -114,4 +114,4 @@ function main(){
 
 С этими техниками вы можете познакомиться, рассмотрев следующий пример.
 
-  * [Отслеживание посылок](TutorialTrackingRussianPost.md)
+  * [Отслеживание посылок](TutorialTrackingRussianPost)
