@@ -52,6 +52,6 @@ function main(){
 
 Конечно, от такого провайдера толку немного, он всегда показывает одно и то же. Но теперь вы знаете, как создать простейший AnyBalance провайдер. Вы можете посмотреть и другие примеры.
 
-  * [Курсы валют](TutorialExchangeCbr.md)
-  * [Отслеживание посылок](TutorialTrackingRussianPost.md)
-  * [Обработка XML](TutorialXML.md)
+  * [Курсы валют](TutorialExchangeCbr)
+  * [Отслеживание посылок](TutorialTrackingRussianPost)
+  * [Обработка XML](TutorialXML)
