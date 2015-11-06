@@ -4,7 +4,7 @@
 
 Этого примера нет в готовом виде в [репозитории](http://code.google.com/p/any-balance-providers/source/browse/#svn%2Ftrunk), он такой простой, что все файлы вы сможете создать самостоятельно.
 
-# Создаём [манифест](Manifest.md) #
+# Создаём [манифест](Manifest) #
 
 Создайте файл `anybalance-manifest.xml` и поместите внутрь следующий текст.
 
