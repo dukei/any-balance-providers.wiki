@@ -22,7 +22,7 @@ https://market.android.com/details?id=com.dukei.android.apps.anybalance
 
 
 ## Документация ##
-  * [Общая информация](Philosophy)
+  * [Общая информация](Philosophy.md)
   * [AnyBalance API](AnyBalanceAPI)
   * [Отладка провайдеров](Debugging)
   * [Настройка HTML виджета](HtmlWidget)
