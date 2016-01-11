@@ -56,7 +56,7 @@
 
 # Особенности среды выполнения отладчика #
 
-В отладчике не работает перекодировка ответа сервера с помощью [AnyBalance.setDefaultCharset](AnyBalanceAPI#setDefaultCharset.md). Но по идее сам браузер должен корректно перекодировать страницу, используя подсказки кодировки в тексте страницы. Но в AnyBalance, возможно, понадобится использование функции [AnyBalance.setDefaultCharset](AnyBalanceAPI#setDefaultCharset.md).
+В Google Chrome есть ошибка https://code.google.com/p/chromium/issues/detail?id=68105, приводящая к невозможности выполнения отладчиком запроса, если в процессе выполнения происходят редиректы на другой домен или протокол. Для того, чтобы обойти эту ошибку, можно использовать [Fiddler](http://www.telerik.com/fiddler), [Расширение AnyBalanceFiddlerExtension для Fiddler](http://anybalance.ru/downloads/AnyBalanceFiddlerExtension.dll) (нужно установить в `%userprofile%\My Documents\Fiddler2\Scripts\`) и в отладчике поставить галочку **Enable 3xx replace**.
 
 Куки и авторизация сохраняются между последовательными запросами к [AnyBalance.requestGet](AnyBalanceAPI#requestGet.md) и [AnyBalance.requestPost](AnyBalanceAPI#requestPost.md) так же, как и в AnyBalance. Но более того, куки сохраняются и между несколькими вызовами отладчика. Это может влиять на процедуру логина и навигации по сайту провайдера. Поэтому можете открыть новое окно Инкогнито и выполнить провайдер там - инкогнито открывается чистым, как будто вы ни разу не заходили до этого на сайт. Но будьте внимательны, все открытые окна Инкогнито Google Chrome разделяют куки между собой. Они очистятся только после закрытия **всех** окон Инкогнито и открытия одного заново.
 
