@@ -31,7 +31,7 @@ AnyBalance позволяет другим приложениям на Android �
 
 В поле `LAST_COUNTERS` передаются последние значения настроенных пользователем счетчиков и их изменения за различные периоды. Формат примерно такой:
 
-```
+```javascript
 {
     counters: [ //Массив балансов в порядке, настроенном пользователем
         {
@@ -102,7 +102,7 @@ AnyBalance позволяет другим приложениям на Android �
 
 **ВНИМАНИЕ!** Наличие ошибки в этом поле не говорит о том, что последнее обновление закончилось с ошибкой. Последнее обновление закончилось с ошибкой, только если `LAST_CHECKED_ERROR` > `LAST_CHECKED`!
 
-```
+```javascript
 {
     "fatal":false, //Если true, то автоматическое обновление баланса запрещено для этого аккаунта
     "message":"Пароль має містити від 6 до 20 символів.", //Сообщение пользователю
@@ -120,7 +120,7 @@ AnyBalance позволяет другим приложениям на Android �
 
 Чтобы воспользоваться провайдером AnyBalance, приложение должно продекларировать в манифесте разрешение.
 
-```
+```xml
     <uses-permission android:name="com.dukei.android.provider.anybalance.READ_PERMISSION" />
 ```
 
@@ -142,7 +142,7 @@ AnyBalance позволяет другим приложениям на Android �
 
 Ниже приводится полный контракт для работы с контент провайдером AnyBalance. Там все названия полей и Authority.
 
-```
+```java
 public static final class MetaData {
     public static final int DATABASE_VERSION = 18;
     public static final String AUTHORITY = "com.dukei.android.provider.anybalance";
