@@ -14,7 +14,7 @@
   </description>
   <author>Author name &lt;author@email.com&gt;</author>
   <depends> <!-- список модулей, от которых зависит провайдер -->
-    <module id="library"/>
+    <module id="library"/> <!-- id модуля, по сути папка -->
   </depends>
   <files>
     <icon>icon.png</icon> <!-- файл иконки -->
