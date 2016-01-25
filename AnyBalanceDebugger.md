@@ -30,15 +30,19 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <script>
 	var g_api_preferences = {
-          //Вставьте сюда настройки, необходимые для вашего провайдера
-          //Все настройки должны быть описаны в файле preferences.xml
-          //Например:
-          //  login: 'username',
-          //  password: 'secretpass'
+            //Вставьте сюда настройки, необходимые для вашего провайдера
+            //Все настройки должны быть описаны в файле preferences.xml
+            //Например:
+            login: 'username',
+            password: 'secretpass'
 	};
   </script>
-  <!-- Если у вас запущен локальный Fenix server (http://fenixwebserver.com/) (рекомендуется), то указывать список файлов со скриптами, от которых зависит провайдер, здесь не нужно.
-       Если вы предпочитаете способ отладки без локального сервера, перечислите все скрипты, указанные в манифесте вашего провайдера. Указывайте относительные пути к файлам. Библиотека JQuery уже включена, отдельно указывать её не нужно.
+  <!-- Если у вас запущен локальный Fenix server (http://fenixwebserver.com/) (рекомендуется), 
+       то указывать список файлов со скриптами, от которых зависит провайдер, здесь не нужно.
+
+       Если вы предпочитаете способ отладки без локального сервера, перечислите все скрипты, 
+       указанные в манифесте вашего провайдера. Указывайте относительные пути к файлам. 
+       Библиотека JQuery уже включена, отдельно указывать её не нужно.
        Например:
 	  <script src="library.js"></script>
 	  <script src="main.js"></script>
@@ -60,7 +64,7 @@
 
 # Особенности среды выполнения отладчика #
 
-В Google Chrome есть [Ошибка](https://code.google.com/p/chromium/issues/detail?id=68105), приводящая к невозможности выполнения отладчиком запроса (NetworkError: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'url'), если в процессе выполнения происходят редиректы на другой домен или протокол. Для того, чтобы обойти эту ошибку, можно использовать [Fiddler](http://www.telerik.com/fiddler), [Расширение AnyBalanceFiddlerExtension для Fiddler](http://anybalance.ru/download/AnyBalanceFiddlerExtension.dll) (нужно установить в `%userprofile%\Documents\Fiddler2\Scripts\`) и в отладчике поставить галочку **Enable 3xx replace**.
+В Google Chrome есть [Ошибка](https://code.google.com/p/chromium/issues/detail?id=68105), приводящая к невозможности выполнения отладчиком запроса (NetworkError: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'url'), если в процессе выполнения происходят перенаправления на другой домен или протокол. Для того, чтобы обойти эту ошибку, можно использовать [Fiddler](http://www.telerik.com/fiddler), [Расширение AnyBalanceFiddlerExtension для Fiddler](http://anybalance.ru/download/AnyBalanceFiddlerExtension.dll) (нужно установить в `%userprofile%\Documents\Fiddler2\Scripts\`) и в отладчике поставить галочку **Enable 3xx replace**.
 
 Куки и авторизация сохраняются между последовательными запросами к [AnyBalance.requestGet](AnyBalanceAPI#requestGet.md) и [AnyBalance.requestPost](AnyBalanceAPI#requestPost.md) так же, как и в AnyBalance. Но более того, куки сохраняются и между несколькими вызовами отладчика. Это может влиять на процедуру логина и навигации по сайту провайдера. Поэтому можете открыть новое окно Инкогнито и выполнить провайдер там - инкогнито открывается чистым, как будто вы ни разу не заходили до этого на сайт. Но будьте внимательны, все открытые окна Инкогнито Google Chrome разделяют куки между собой. Они очистятся только после закрытия **всех** окон Инкогнито и открытия одного заново.
 
