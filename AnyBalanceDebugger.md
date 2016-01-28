@@ -50,8 +50,8 @@
        Если в манифесте есть блок <files>, то для каждого js файла необходимо использовать следующий шаблон:
            <script src="{название_файла}"></script>
        Например:
-          <script src="../../modules/library/build/head/library.min.js"></script>
-          <script src="main.js"></script>
+           <script src="../../modules/library/build/head/library.min.js"></script>
+           <script src="main.js"></script>
   -->
 </head>
 <body onload="">
