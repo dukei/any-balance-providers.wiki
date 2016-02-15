@@ -36,9 +36,13 @@
 
 # Использование эмулятора #
 
-Можно также отлаживать провайдеры не на реальном телефоне, а на эмуляторе, который входит в состав Android SDK. Чтобы создать эмулятор, нужно выполнить шаг 4 [установки Android SDK](http://developer.android.com/sdk/installing.html). При выборе платформ для эмулятора укажите Android 2.1, он тормозит меньше других :) . После того, как платформа скачалась, запускайте программу `android-sdk/AVD Manager.exe`, создавайте и запускайте эмулятор на основе Android 2.1. Когда эмулятор запустится, он будет виден `adb` как обычный телефон, и на него точно так же можно будет копировать файлы. На эмуляторе нет Android Market, поэтому для установки на него AnyBalance скачайте `apk` [отсюда](http://code.google.com/p/any-balance-providers/downloads/list?q=OpSys%3DAndroid) и установите на эмулятор командой (вместо  `AnyBalance-375.apk` подставьте путь к скачанному вами `apk`)
+Можно также отлаживать провайдеры не на реальном телефоне, а на эмуляторе, который входит в состав Android SDK. Чтобы создать эмулятор, нужно выполнить шаг 4 [установки Android SDK](http://developer.android.com/sdk/installing.html). При выборе платформ для эмулятора укажите Android 2.1, он тормозит меньше других :) . После того, как платформа скачалась, запускайте программу `android-sdk/AVD Manager.exe`, создавайте и запускайте эмулятор на основе Android 2.1. Когда эмулятор запустится, он будет виден `adb` как обычный телефон, и на него точно так же можно будет копировать файлы. Для установки на эмулятор AnyBalance скачайте `apk`:
+  * [AnyBalance](https://apkpure.com/anybalance-balance-on-screen/com.dukei.android.apps.anybalance)
+  * [AnyBalance+](https://apkpure.com/anybalance-balance-on-screen/com.krawlly.ab)
+
+и установите на эмулятор командой (вместо  `<filename>.apk` подставьте путь и название файла к скачанному вами `apk`)
 ```
-  adb install -r AnyBalance-375.apk
+  adb install -r <filename>.apk
 ```
 
 # Отладочные сообщения #
