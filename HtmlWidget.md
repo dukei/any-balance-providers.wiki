@@ -53,4 +53,4 @@ HTML виджет предназначен для отображения сче�
 
 Вы также можете переслать кому-то ссылку на ваш штрихкод, ссылка содержится в заголовке окна, показывающего QR-код.
 
-&lt;wiki:gadget url="http://any-balance-providers.googlecode.com/svn/misc/gadgets/htmlwidget/gadgetHtmlWidget.xml" height="700" width="700" border="0" /&gt;
+Редактор шаблона: [https://anybalance.ru/htmlwidget/](https://anybalance.ru/htmlwidget/)
