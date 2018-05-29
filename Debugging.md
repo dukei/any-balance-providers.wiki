@@ -9,41 +9,45 @@
 # Полезный инструментарий при отладке #
 [Fiddler](https://www.telerik.com/download/fiddler) - прокси, целью которого является устранение любых проблем, возникающих при передаче HTTP-трафика между вашим компьютером и удаленным сервером.
 Благодаря хорошо организованной системе вкладок, вы сможете быстро получить доступ к статистике каждой интернет-страницы, которую вы посещаете, или так называемому "инспектору", благодаря которому можно просмотреть содержание каждого запроса и ответа в подходящем вам формате.
+
 [Fenix](https://github.com/coreybutler/fenix/releases/tag/v2.0.0) - Веб-сервер, очень удобный инструмент при совместном использовании с расширением AnyBalanceDebugger
 Просто устанавливаете и запускаете. А в вашем SVN зеркале идем в папку провайдера, создаете файл _debug-anybalance.html
 с содержимым:
 
-`<html>`
-`<head>`
-  `<meta http-equiv="Content-Type" content="text/html; charset=utf-8">`
-  `<script>`
-        `var g_api_preferences = {`
- 			`//тут ваши параметры поле которые в файла preference.xml`
-			`//login: 'tut_login_provider',`
-			`//password: 'tut_password_provider'`
-			`};`
-  `</script>`
-  `<!-- Если у вас установлен и запущен Fenix Web server (http://fenixwebserver.com/), вам НЕ НУЖНО перечислять здесь скрипты провайдера.`
-       `Они будут автоматически считаны и загружены согласно манифесту.`
-       `Если вы предпочитаете отладку в старом стиле (без fenix) и не используете зависимости, то перечислите скрипты провайдера здесь.`
-       `Используйте локальные пути. JQuery уже включено.`
-       `Например,`
-		  `<script src="library.js"></script>`
-		  `<script src="main.js"></script>`
-   `-->`
-`</head>`
-`</html>`
+```
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <script>
+        var g_api_preferences = {
+ 			//тут ваши параметры поле которые в файла preference.xml
+			//login: 'tut_login_provider',
+			//password: 'tut_password_provider'
+			};
+  </script>
+  <!-- Если у вас установлен и запущен Fenix Web server (http://fenixwebserver.com/), вам НЕ НУЖНО перечислять здесь скрипты провайдера.
+       Они будут автоматически считаны и загружены согласно манифесту.
+       Если вы предпочитаете отладку в старом стиле (без fenix) и не используете зависимости, то перечислите скрипты провайдера здесь.
+       Используйте локальные пути. JQuery уже включено.
+       Например,
+		  <script src="library.js"></script>
+		  <script src="main.js"></script>
+   -->
+</head>
+</html>
+```
 
 Далее открываете данный файл в google chrome должен открыться с помощью расширения AnyBalanceDebugger 
 (если не открывается, то смотрим включено ли расширение в браузере и его настройки)
 после открытия файла идем на вкладку Properties
-![](https://cdn1.radikalno.ru/uploads/2018/5/29/9c3860cb2dc551b5d0cedacdd8c90125-full.png)
-и прописываем в defaults путь до папки modules вашего SVN зеркала.
-в моем случае это путь D:\SVNanybalance\trunk\modules
-![](https://cdn1.radikalno.ru/uploads/2018/5/29/ac48361e797aacafbb61be8f4ee2dbf0-full.png)
+[![Alt Description](https://cdn1.radikalno.ru/uploads/2018/5/29/9c3860cb2dc551b5d0cedacdd8c90125-prev.png)](https://cdn1.radikalno.ru/uploads/2018/5/29/9c3860cb2dc551b5d0cedacdd8c90125-full.png)
+и прописываем в defaults путь до папки modules вашего SVN зеркала. В моем случае - это путь D:\SVNanybalance\trunk\modules, !НО в последней версии репозитория это путь до папки modules, т.е D:\SVNanybalance\modules
+[![Alt Description](https://cdn1.radikalno.ru/uploads/2018/5/29/ac48361e797aacafbb61be8f4ee2dbf0-prev.png)](https://cdn1.radikalno.ru/uploads/2018/5/29/ac48361e797aacafbb61be8f4ee2dbf0-full.png)
 после этого отпадает необходимость прописывать полные пути до файлов со скриптами в _debug-anybalance.html:
-		  `<script src="library.js"></script>`
-		  `<script src="main.js"></script>` 
+```
+<script src="library.js"></script>
+<script src="main.js"></script>
+```
 что значительно ускоряет процесс отладки.
 
 # Избавление от необходимости монтировать USB диск #
