@@ -72,6 +72,8 @@
 
 # Особенности среды выполнения отладчика #
 
+Отладчик работает только в Chrome до версии 78. Рекомендуется установить portable версию Chrome 78 (64-bit, Windows) [отсюда](https://anybalance.ru/download/GoogleChromePortable64-78.0.3904.108.exe).
+
 В Google Chrome есть [Ошибка](https://code.google.com/p/chromium/issues/detail?id=68105), приводящая к невозможности выполнения отладчиком запроса (NetworkError: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'url'), если в процессе выполнения происходят перенаправления на другой домен или протокол. Для того, чтобы обойти эту ошибку, можно использовать [Fiddler](http://www.telerik.com/fiddler), [Расширение AnyBalanceFiddlerExtension для Fiddler](http://anybalance.ru/download/AnyBalanceFiddlerExtension.dll) (нужно установить в `%userprofile%\Documents\Fiddler2\Scripts\`) и в отладчике поставить галочку **Enable 3xx replace**.
 
 Куки и авторизация сохраняются между последовательными запросами к [AnyBalance.requestGet](AnyBalanceAPI#requestGet.md) и [AnyBalance.requestPost](AnyBalanceAPI#requestPost.md) также, как и в AnyBalance. Но более того, куки сохраняются и между несколькими вызовами отладчика. Это может влиять на процедуру логина и навигации по сайту провайдера. Поэтому можете открыть новое окно Инкогнито и выполнить провайдер там - инкогнито открывается чистым, как будто вы ни разу не заходили до этого на сайт. Но будьте внимательны, все открытые окна Инкогнито Google Chrome разделяют куки между собой. Они очистятся только после закрытия **всех** окон Инкогнито и открытия одного заново.
