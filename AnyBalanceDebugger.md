@@ -72,7 +72,7 @@
 
 # Особенности среды выполнения отладчика #
 
-Отладчик работает только в Chrome до версии 78. Рекомендуется установить portable версию Chrome 78 (64-bit, Windows) [отсюда](https://anybalance.ru/download/GoogleChromePortable64-78.0.3904.108.exe).
+Отладчик работает только в Chrome до версии 77. Рекомендуется установить portable версию Chrome 77 (64-bit, Windows) [отсюда](https://anybalance.ru/download/GoogleChromePortable64_77.0.3865.120.exe).
 
 В Google Chrome есть [Ошибка](https://code.google.com/p/chromium/issues/detail?id=68105), приводящая к невозможности выполнения отладчиком запроса (NetworkError: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'url'), если в процессе выполнения происходят перенаправления на другой домен или протокол. Для того, чтобы обойти эту ошибку, можно использовать [Fiddler](http://www.telerik.com/fiddler), [Расширение AnyBalanceFiddlerExtension для Fiddler](http://anybalance.ru/download/AnyBalanceFiddlerExtension.dll) (нужно установить в `%userprofile%\Documents\Fiddler2\Scripts\`) и в отладчике поставить галочку **Enable 3xx replace**.
 
