@@ -48,6 +48,6 @@
 
 # Другие примеры #
 
-  * [Hello, World!](TutorialHelloWorld.md)
-  * [Курсы валют](TutorialExchangeCbr.md)
-  * [Отслеживание посылок](TutorialTrackingRussianPost.md)
+  * [Hello, World!](TutorialHelloWorld)
+  * [Курсы валют](TutorialExchangeCbr)
+  * [Отслеживание посылок](TutorialTrackingRussianPost)
