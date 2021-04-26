@@ -1,4 +1,4 @@
-<img width='320' align='right' src='https://anybalance.ru/@!style/ab_files/logo.png'>
+<img width='100' align='right' src='https://anybalance.ru/@!style/ab_files/logo.png' width="100">
 
 <h1>Введение</h1>
 
