@@ -1,4 +1,4 @@
-Процедура получения значений счетчиков, предоставляемых провайдером, реализуется на языкe [JavaScript](http://ru.wikipedia.org/wiki/Javascript) с использованием [AnyBalance API](AnyBalanceAPI.md).
+Процедура получения значений счетчиков, предоставляемых провайдером, реализуется на языкe [JavaScript](http://ru.wikipedia.org/wiki/Javascript) с использованием [AnyBalance API](AnyBalanceAPI).
 
 Провайдер может иметь один или несколько [JavaScript](http://ru.wikipedia.org/wiki/Javascript) файлов, главное, чтобы в одном из них была определена функция main, например,
 
