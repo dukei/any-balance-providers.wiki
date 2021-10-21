@@ -8,7 +8,7 @@
 
 ## 1. Chrome
 
-Отладчик работает только в Chrome до версии 77. Рекомендуется установить portable версию Chrome 77 (64-bit, Windows) [отсюда](https://anybalance.ru/download/GoogleChromePortable64_77.0.3865.120.exe). Её следует запускать со следующими параметрами коммандной строки `--disable-features=BypassCorbOnlyForExtensionsAllowlist --enable-features=NetworkService`. Подробности [здесь](https://www.chromium.org/Home/chromium-security/extension-content-script-fetches).
+Отладчик работает только в Chrome до версии 77. Рекомендуется установить portable версию Chrome 77 (64-bit, Windows) [отсюда](https://anybalance.ru/download/GoogleChromePortable64_77.0.3865.120.exe). Её следует запускать со следующими параметрами коммандной строки `--disable-features=BypassCorbOnlyForExtensionsAllowlist --enable-features=NetworkService --incognito`. Подробности [здесь](https://www.chromium.org/Home/chromium-security/extension-content-script-fetches).
 
 ## 2. Сам отладчик
 
